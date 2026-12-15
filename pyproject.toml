@@ -1,23 +1,34 @@
 [tool.ruff]
-target-version = "py310"
-line-length = 80
+indent-width = 2  # Width of one tab, used when measuring line length
+line-length = 80  # Maximum line length; this repo keeps a stricter limit than the default
+target-version = 'py314'  # Newest Python version the code should target
+
+[tool.ruff.format]
+quote-style = 'single'  # Use ' for strings; docstrings are handled by lint
+indent-style = 'tab'  # Indent with tabs, not spaces
+line-ending = 'lf'  # Save files with LF line endings, not CRLF
 
 [tool.ruff.lint]
 select = [
-	"B",
-	"C",
-	"E4",
-	"E7",
-	"E9",
-	"E501",
-	"F",
-	"I",
-	"PLW",
-	"RUF",
-	"SIM",
-	"UP",
+	'E',  # pycodestyle errors (PEP 8 indentation, whitespace, blank lines, imports, line length)
+	'W',  # pycodestyle warnings (tabs, trailing whitespace, deprecated checks)
+	'Q',  # flake8-quotes (enforces the quote styles set below)
+	'UP',  # pyupgrade (suggests newer Python syntax for target-version)
+	'B',  # flake8-bugbear (likely bugs and design problems)
+	'C',  # mccabe complexity and flake8-comprehensions
+	'E4',  # pycodestyle import errors
+	'E7',  # pycodestyle statement errors
+	'E9',  # pycodestyle runtime errors
+	'E501',  # Line too long (uses line-length above)
+	'F',  # pyflakes (unused imports and variables, undefined names)
+	'I',  # isort (import ordering)
+	'PLW',  # pylint warnings
+	'RUF',  # Ruff-specific rules
+	'SIM',  # flake8-simplify
 ]
+ignore = ['W191']  # Allow tab indentation, which W191 would flag
 
-[tool.ruff.format]
-indent-style = "tab"
-quote-style = "double"
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = 'single'  # Strings with one quote character use '
+multiline-quotes = 'double'  # Multi-line strings use """
+docstring-quotes = 'double'  # Docstrings use """
